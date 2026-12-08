@@ -114,6 +114,11 @@ Open `http://localhost:3000`.
 docker compose up --build
 ```
 
+### 4. Vercel Deployment (Frontend)
+1. In your **Vercel Dashboard → Project Settings → General → Root Directory**, update the Root Directory from `homefix/homefix-frontend` to `frontend`.
+2. In **Environment Variables**, set `NEXT_PUBLIC_API_URL` to your deployed FastAPI backend URL (e.g. Render, Railway, Fly.io, or Cloud Run). The backend CORS policy automatically allows `https://*.vercel.app` origins.
+3. Trigger a redeploy so Vercel builds from `frontend/` using [frontend/vercel.json](frontend/vercel.json).
+
 ---
 
 ## Running Tests & Benchmarks
