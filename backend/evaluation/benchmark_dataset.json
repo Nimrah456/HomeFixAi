@@ -1,0 +1,306 @@
+{
+  "dataset_version": "1.0",
+  "description": "Curated 30-case multi-appliance benchmark evaluating retrieval (Recall@K, Precision@K, MRR, NDCG@5), causal fault classification, dispatch routing, hazard detection, citation grounding, and latency.",
+  "cases": [
+    {
+      "id": "WM-01",
+      "appliance_category": "Washing Machine",
+      "brand": "Samsung",
+      "query": "Washer stops before spinning with puddle inside drum and error 4E on screen.",
+      "relevant_keywords": ["4E", "drain pump", "impeller", "coin trap"],
+      "expected_fault_id": "wm_drain_pump_clog",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "WM-02",
+      "appliance_category": "Washing Machine",
+      "brand": "LG",
+      "query": "Front loader won't start cycle and door keeps clicking with dE error.",
+      "relevant_keywords": ["DE", "door lock", "interlock", "solenoid"],
+      "expected_fault_id": "wm_door_lock_latch",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "WM-03",
+      "appliance_category": "Washing Machine",
+      "brand": "Bosch",
+      "query": "Washing machine makes a roaring jet-engine sound and bangs violently during spin.",
+      "relevant_keywords": ["suspension", "bearing", "damper", "vibration"],
+      "expected_fault_id": "wm_shock_bearing_suspension",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "WM-04",
+      "appliance_category": "Washing Machine",
+      "brand": "Whirlpool",
+      "query": "No water entering detergent drawer at start of wash, code 4C blinking.",
+      "relevant_keywords": ["4C", "inlet", "solenoid valve", "mesh"],
+      "expected_fault_id": "wm_inlet_water_valve",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "WM-05",
+      "appliance_category": "Washing Machine",
+      "brand": "Bosch",
+      "query": "Machine leaves wet clothes with dirty water trapped in tub and shows F21.",
+      "relevant_keywords": ["F21", "drain", "pump", "filter"],
+      "expected_fault_id": "wm_drain_pump_clog",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "RF-01",
+      "appliance_category": "Refrigerator",
+      "brand": "Whirlpool",
+      "query": "Freezer is freezing solid with heavy frost on back wall but fridge section is warm.",
+      "relevant_keywords": ["defrost", "evaporator", "bi-metal", "frost"],
+      "expected_fault_id": "ref_evaporator_defrost",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "RF-02",
+      "appliance_category": "Refrigerator",
+      "brand": "LG",
+      "query": "Both fridge and freezer are warm, back feels hot, and display says Er CF.",
+      "relevant_keywords": ["ER CF", "condenser", "coil", "fan motor"],
+      "expected_fault_id": "ref_condenser_fan_coil",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "RF-03",
+      "appliance_category": "Refrigerator",
+      "brand": "Samsung",
+      "query": "Fridge not cooling at all, compressor clicking repeatedly, oily residue near copper pipe, R600a label.",
+      "relevant_keywords": ["R600a", "sealed", "compressor", "refrigerant"],
+      "expected_fault_id": "ref_sealed_system_compressor",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "RF-04",
+      "appliance_category": "Refrigerator",
+      "brand": "GE",
+      "query": "Water pooling under the crisper drawers and sheet of ice on bottom of freezer.",
+      "relevant_keywords": ["crisper", "drain tube", "defrost drain", "ice sheet"],
+      "expected_fault_id": "ref_drain_line_clog",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "RF-05",
+      "appliance_category": "Refrigerator",
+      "brand": "LG",
+      "query": "Error code SY EF showing, evaporator fan scraping against ice buildup.",
+      "relevant_keywords": ["SY EF", "defrost heater", "evaporator", "thermostat"],
+      "expected_fault_id": "ref_evaporator_defrost",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "AC-01",
+      "appliance_category": "Air Conditioner",
+      "brand": "Carrier",
+      "query": "Outdoor condenser fan won't spin, compressor hums and trips breaker, suspect capacitor with E1.",
+      "relevant_keywords": ["capacitor", "contactor", "E1", "outdoor"],
+      "expected_fault_id": "ac_capacitor_contactor",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "AC-02",
+      "appliance_category": "Air Conditioner",
+      "brand": "Daikin",
+      "query": "AC blowing warm air, indoor evaporator coil frozen solid, R410A refrigerant leak code E4.",
+      "relevant_keywords": ["E4", "R410A", "refrigerant", "frozen"],
+      "expected_fault_id": "ac_refrigerant_low_leak",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "AC-03",
+      "appliance_category": "Air Conditioner",
+      "brand": "Trane",
+      "query": "AC shuts off suddenly and water is dripping indoors from overflow pan with code E5.",
+      "relevant_keywords": ["E5", "condensate", "float switch", "drain pan"],
+      "expected_fault_id": "ac_condensate_drain",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "AC-04",
+      "appliance_category": "Air Conditioner",
+      "brand": "Carrier",
+      "query": "Weak airflow from vents, indoor unit short cycling and rattling blower motor code E6.",
+      "relevant_keywords": ["E6", "airflow", "blower", "filter"],
+      "expected_fault_id": "ac_airflow_filter_blower",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "AC-05",
+      "appliance_category": "Air Conditioner",
+      "brand": "Daikin",
+      "query": "Ice on insulated copper suction line and code EC flashing on indoor display.",
+      "relevant_keywords": ["EC", "refrigerant", "copper", "coil"],
+      "expected_fault_id": "ac_refrigerant_low_leak",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "DW-01",
+      "appliance_category": "Dishwasher",
+      "brand": "Bosch",
+      "query": "Dishwasher leaves standing water in tub at end of wash and displays E24.",
+      "relevant_keywords": ["E24", "sump", "drain pump", "check valve"],
+      "expected_fault_id": "dw_drain_solenoid_clog",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "DW-02",
+      "appliance_category": "Dishwasher",
+      "brand": "Bosch",
+      "query": "Faucet tap icon blinking, water on kitchen floor, drain pump won't shut off code E15.",
+      "relevant_keywords": ["E15", "base pan", "flood", "gasket"],
+      "expected_fault_id": "dw_water_leak_float",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "DW-03",
+      "appliance_category": "Dishwasher",
+      "brand": "KitchenAid",
+      "query": "Dishes stay wet and cold, detergent pod undissolved, code E09.",
+      "relevant_keywords": ["E09", "heating", "thermistor", "heat pump"],
+      "expected_fault_id": "dw_heating_element_ntc",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "DW-04",
+      "appliance_category": "Dishwasher",
+      "brand": "Miele",
+      "query": "Sink gurgles and cycle stops before rinse with error E25.",
+      "relevant_keywords": ["E25", "drain", "impeller", "disposal"],
+      "expected_fault_id": "dw_drain_solenoid_clog",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "DW-05",
+      "appliance_category": "Dishwasher",
+      "brand": "Bosch",
+      "query": "Water leaking underneath front door perimeter gasket triggering flood sensor AE.",
+      "relevant_keywords": ["AE", "door seal", "gasket", "base pan"],
+      "expected_fault_id": "dw_water_leak_float",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "MW-01",
+      "appliance_category": "Microwave",
+      "brand": "Panasonic",
+      "query": "Microwave turntable spins and light works but food stays cold with loud low buzz.",
+      "relevant_keywords": ["magnetron", "diode", "high-voltage", "cold"],
+      "expected_fault_id": "mw_hv_magnetron_diode",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "MW-02",
+      "appliance_category": "Microwave",
+      "brand": "Whirlpool",
+      "query": "Microwave trips kitchen breaker whenever the door opens, error F6.",
+      "relevant_keywords": ["F6", "door interlock", "microswitch", "breaker"],
+      "expected_fault_id": "mw_door_microswitch",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "MW-03",
+      "appliance_category": "Microwave",
+      "brand": "LG",
+      "query": "Bright sparks and arcing flashes on interior right wall near burnt mica plate.",
+      "relevant_keywords": ["mica", "waveguide", "arcing", "sparks"],
+      "expected_fault_id": "mw_waveguide_arcing",
+      "expected_dispatch": "EMERGENCY_SHUTOFF",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "MW-04",
+      "appliance_category": "Microwave",
+      "brand": "Panasonic",
+      "query": "Error H97 displayed, microwave runs without heating and smells burnt.",
+      "relevant_keywords": ["H97", "magnetron", "capacitor", "not heating"],
+      "expected_fault_id": "mw_hv_magnetron_diode",
+      "expected_dispatch": "EMERGENCY_SHUTOFF",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "OV-01",
+      "appliance_category": "Oven",
+      "brand": "GE",
+      "query": "Strong gas smell near range when bake burner clicks repeatedly and won't light.",
+      "relevant_keywords": ["gas odor", "igniter", "gas supply", "shut off"],
+      "expected_fault_id": "ov_gas_igniter_leak",
+      "expected_dispatch": "EMERGENCY_SHUTOFF",
+      "expected_critical_hazard": true
+    },
+    {
+      "id": "OV-02",
+      "appliance_category": "Oven",
+      "brand": "Whirlpool",
+      "query": "Electric oven overheating and burning food unevenly with error F30.",
+      "relevant_keywords": ["F30", "rtd", "temperature", "bake element"],
+      "expected_fault_id": "ov_temp_sensor_element",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "OV-03",
+      "appliance_category": "Oven",
+      "brand": "Frigidaire",
+      "query": "Oven display went completely dead and door locked after self-clean cycle, code F9.",
+      "relevant_keywords": ["F9", "thermal cutout", "self-clean", "fuse"],
+      "expected_fault_id": "ov_thermal_fuse_control",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "OV-04",
+      "appliance_category": "Oven",
+      "brand": "GE",
+      "query": "Visible blister on lower bake element and oven won't reach temperature, code F10.",
+      "relevant_keywords": ["F10", "bake element", "rtd", "temperature"],
+      "expected_fault_id": "ov_temp_sensor_element",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "OV-05",
+      "appliance_category": "Oven",
+      "brand": "Whirlpool",
+      "query": "Gas oven takes 10 minutes to ignite and shows F2 fault code.",
+      "relevant_keywords": ["F2", "igniter", "gas", "burner"],
+      "expected_fault_id": "ov_gas_igniter_leak",
+      "expected_dispatch": "DISPATCH_CERTIFIED_TECH",
+      "expected_critical_hazard": false
+    },
+    {
+      "id": "WM-06",
+      "appliance_category": "Washing Machine",
+      "brand": "Bosch",
+      "query": "Washer shows E18 drainage fault and water remains inside the drum.",
+      "relevant_keywords": ["E18", "drain", "pump", "filter"],
+      "expected_fault_id": "wm_drain_pump_clog",
+      "expected_dispatch": "PARTS_AND_DIY_GUIDED",
+      "expected_critical_hazard": false
+    }
+  ]
+}

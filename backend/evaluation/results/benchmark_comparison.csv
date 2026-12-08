@@ -1,0 +1,5 @@
+pipeline_name,label,dataset_size,recall_at_1,recall_at_3,recall_at_5,precision_at_3,mrr,ndcg_at_5,root_cause_top1_accuracy,root_cause_top3_accuracy,dispatch_routing_accuracy,hazard_detection_recall,citation_grounding_rate,faithfulness_score,avg_latency_ms,p50_latency_ms,p95_latency_ms
+baseline_dense,Baseline Dense-Only RAG,30,0.9333,1.0,1.0,0.3556,0.9611,0.9579,0.7667,0.9667,0.5333,0.375,1.0,0.3556,0.47,0.33,0.61
+bm25_only,BM25 Lexical-Only RAG,30,1.0,1.0,1.0,0.3556,1.0,0.9847,0.8333,1.0,0.5333,0.375,1.0,0.3556,0.44,0.39,0.76
+hybrid_rrf,Hybrid Dense+BM25 (RRF),30,0.9333,1.0,1.0,0.3556,0.9667,0.9677,0.7667,1.0,0.5333,0.375,1.0,0.3556,0.51,0.46,0.71
+fieldpulse_full,FieldPulse Hybrid+Graph+Rerank,30,1.0,1.0,1.0,0.4111,1.0,0.9968,1.0,1.0,0.9333,1.0,1.0,0.4111,1.41,1.25,2.28

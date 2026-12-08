@@ -1,0 +1,44 @@
+name: FieldPulse AI CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend-test-and-benchmark:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: uv sync --extra dev
+      - name: Run database migrations
+        run: uv run alembic upgrade head
+      - name: Run pytest suite with coverage
+        run: uv run pytest -v --cov=app --cov-report=term-missing
+      - name: Run reproducible ablation benchmark
+        run: uv run python evaluation/run_benchmark.py
+
+  frontend-build-and-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install frontend dependencies
+        run: npm install
+      - name: Lint frontend
+        run: npm run lint
+      - name: Build Next.js application
+        run: npm run build
